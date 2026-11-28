@@ -11,6 +11,14 @@ $ python skillcheck.py ./skills
 2 skill(s) checked, 1 error(s).
 ```
 
+## Install
+
+```
+pip install episodely-skillcheck
+```
+
+Or copy `skillcheck.py` into your project, it has no dependencies.
+
 ## What it checks
 
 - frontmatter exists, with `name` and `description`
