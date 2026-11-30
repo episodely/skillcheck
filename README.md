@@ -21,7 +21,7 @@ Or copy `skillcheck.py` into your project, it has no dependencies.
 
 ## What it checks
 
-- frontmatter exists, with `name` and `description`
+- frontmatter exists and is closed, with `name` and `description`
 - name is lowercase letters, digits, hyphens (max 64)
 - description is not too short or too long, and says when to use the skill
 - body is not empty or huge
@@ -32,7 +32,10 @@ Exit code is 1 when there is at least one `error`, so it fits CI. `--json` gives
 
 ```
 python skillcheck.py . --json
+python skillcheck.py path/to/SKILL.md     # one file
 python -m pytest
 ```
+
+Unreadable input is reported, never fatal: a file that is not valid UTF-8, or that the process cannot read, becomes an `unreadable` error for that file and the rest of the tree is still checked. A path that does not exist exits 2 with one line on stderr instead of a traceback, so a typo never looks like a clean run. Files saved with a UTF-8 BOM or CRLF line endings are handled.
 
 The frontmatter parser handles simple `key: value` lines only (no nested YAML). MIT licensed.
